@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Pendulums Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="pendulum-selector">
+      <button class="pendulum-btn active" onclick="setPendulumCount(2)">Double</button>
+      <button class="pendulum-btn" onclick="setPendulumCount(3)">Triple</button>
+    </div>
+
+    <div class="main-content">
+      <div class="canvas-container">
+        <canvas id="canvas" width="800" height="1000"></canvas>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <h3>Settings</h3>
+          <div id="pendulum-params"></div>
+        </div>
+
+        <div class="control-group">
+          <h3>Physical Constants</h3>
+          <div class="param-control">
+            <label> Gravitational Acceleration (g): <span id="gravity-value">9.81</span> m/s²</label>
+            <input type="range" id="gravity" min="0" max="20" step="0.1" value="9.81" oninput="updateGravity(this.value)">
+          </div>
+          <div class="param-control">
+            <label>Coefficient of Friction: <span id="damping-value">0.01</span></label>
+            <input type="range" id="damping" min="0" max="0.1" step="0.001" value="0.01" oninput="updateDamping(this.value)">
+          </div>
+          <div class="control-group">
+            <h3>Display Options</h3>
+            <button onclick="toggleLabels()">Labels: <span id="labels-status">On</span></button>
+            <button onclick="toggleSaveTrace()">Save Trace: <span id="save-trace-status">Off</span></button>
+          </div>
+        </div>
+
+        <button onclick="resetSimulation()">Reset</button>
+        <button onclick="randomizeParameters()">Random</button>
+        <button onclick="toggleTrace()">Trace: <span id="trace-status">On</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/pendulum.js"></script>
+</body>
+</html>
